@@ -1,4 +1,3 @@
-﻿
 package cn.dabaojian.dabaojians_practical_tools.client.mixin;
 
 import cn.dabaojian.dabaojians_practical_tools.client.TabStatsClient;
@@ -26,7 +25,7 @@ public abstract class PlayerTabStatsMixin {
     private Component practicalTools$originalHeader;
 
     /**
-     * 鍦ㄧ帺瀹跺垪琛ㄦ覆鏌撳墠锛屽皢 TPS 鍜?Ping 娣诲姞鍒板師鏈?Header銆?
+     * 在玩家列表渲染前，将 TPS 和 Ping 添加到原版 Header。
      */
     @Inject(
             method = "render(Lnet/minecraft/client/gui/GuiGraphics;ILnet/minecraft/world/scores/Scoreboard;Lnet/minecraft/world/scores/Objective;)V",
@@ -46,7 +45,7 @@ public abstract class PlayerTabStatsMixin {
 
         MutableComponent line = Component.empty();
 
-        // TPS锛氱孩鑹?
+        // TPS：红色
         line.append(
                 Component.literal("TPS: ")
                         .withStyle(ChatFormatting.RED)
@@ -62,13 +61,13 @@ public abstract class PlayerTabStatsMixin {
 
         line.append(Component.literal("   "));
 
-        // Ping 鏍囩锛氶粍鑹?
+        // Ping 标签：黄色
         line.append(
                 Component.literal("ping: ")
                         .withStyle(ChatFormatting.YELLOW)
         );
 
-        // Ping 鏁板€奸鑹?
+        // Ping 数值颜色：
         ChatFormatting pingColor;
 
         if (ping < 0) {
@@ -86,7 +85,7 @@ public abstract class PlayerTabStatsMixin {
                         .withStyle(pingColor)
         );
 
-        // 淇濈暀鏈嶅姟鍣ㄥ師鏈缃殑 Header
+        // 保留服务器原本设置的 Header
         if (this.header != null && !this.header.getString().isEmpty()) {
             line.append(Component.literal("   "));
             line.append(this.header);
@@ -96,7 +95,7 @@ public abstract class PlayerTabStatsMixin {
     }
 
     /**
-     * 鐜╁鍒楄〃娓叉煋缁撴潫鍚庯紝鎭㈠鍘熸湁 Header銆?
+     * 玩家列表渲染结束后，恢复原有 Header。
      */
     @Inject(
             method = "render(Lnet/minecraft/client/gui/GuiGraphics;ILnet/minecraft/world/scores/Scoreboard;Lnet/minecraft/world/scores/Objective;)V",
